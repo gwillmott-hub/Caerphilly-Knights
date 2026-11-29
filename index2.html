@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Anti-caching directives for mobile and desktop browsers -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Caerphilly Knights — 2026–2027 Season Hub</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            charcoal: {
+              950: '#0b0e0d',
+              900: '#111614',
+              850: '#161d1a',
+              800: '#1c2521',
+              700: '#26332d',
+              600: '#35473f',
+            },
+            knight: {
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom subtle scrollbar for dark charcoal UI */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #111614;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #26332d;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #35473f;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-fast {
+      animation: spinSlow 0.7s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-charcoal-950 text-stone-100 font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Top Ambient Glow -->
+  <div class="pointer-events-none fixed inset-x-0 top-0 h-72 bg-gradient-to-b from-emerald-950/35 via-charcoal-950/10 to-transparent z-0"></div>
+
+  <!-- HEADER -->
+  <header class="relative z-10 border-b border-charcoal-700/80 bg-charcoal-900/90 backdrop-blur-md sticky top-0">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3.5">
+
+      <!-- Club Crest & Title -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3.5">
+          <!-- Bespoke SVG Castle & Skittle Shield Crest -->
+          <div class="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500/20 via-charcoal-800 to-charcoal-900 border border-emerald-500/40 flex items-center justify-center shadow-lg shadow-emerald-950/50 shrink-0">
+            <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Caerphilly Knights Crest">
+              <!-- Outer Shield -->
+              <path d="M32 4L54 12V30C54 45.2 44.6 56.4 32 60C19.4 56.4 10 45.2 10 30V12L32 4Z" fill="#161d1a" stroke="#10b981" stroke-width="2.5"/>
+              <!-- Inner Accent Border -->
+              <path d="M32 8.5L49.5 15V29.8C49.5 42.3 41.8 51.7 32 54.9C22.2 51.7 14.5 42.3 14.5 29.8V15L32 8.5Z" stroke="#34d399" stroke-opacity="0.35" stroke-width="1.2"/>
+              <!-- Castle Battlements (Caerphilly Castle nod) -->
+              <path d="M19 23V17H23V20H27V17H37V20H41V17H45V23H19Z" fill="#10b981"/>
+              <rect x="21" y="23" width="22" height="5" rx="1" fill="#059669"/>
+              <!-- Skittle Pin Silhouette -->
+              <path d="M32 30C34.2 30 35.5 31.4 35.5 33.2C35.5 34.6 34.4 35.8 34.4 37.2C34.4 39.2 36.8 41.4 36.8 45.2C36.8 48.2 35.2 50 32 50C28.8 50 27.2 48.2 27.2 45.2C27.2 41.4 29.6 39.2 29.6 37.2C29.6 35.8 28.5 34.6 28.5 33.2C28.5 31.4 29.8 30 32 30Z" fill="#ecfdf5"/>
+              <!-- Skittle Neck Band -->
+              <rect x="29.4" y="35.6" width="5.2" height="1.6" rx="0.8" fill="#10b981"/>
+            </svg>
+          </div>
+
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Caerphilly Knights</h1>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                2026–2027
+              </span>
+            </div>
+            <p class="text-xs text-stone-400">Skittles Season Hub &bull; Results, Averages &amp; Fines</p>
+          </div>
+        </div>
+
+        <!-- Mobile Sync Badge + Refresh Button -->
+        <div class="flex md:hidden items-center gap-1.5">
+          <span id="syncBadgeMobile" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-charcoal-800 text-stone-300 border border-charcoal-600">
+            <span id="syncDotMobile" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="syncTextMobile">Syncing...</span>
+          </span>
+          <button onclick="manualRefreshData()" title="Force refresh live spreadsheet data" class="p-2 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 text-emerald-400 border border-charcoal-600 transition active:scale-95" aria-label="Refresh Data">
+            <svg id="refreshIconMobile" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Header Quick Stats & Live Sync Controls -->
+      <div class="flex flex-wrap items-center justify-between md:justify-end gap-2 sm:gap-3">
+        <!-- Quick Record Pill -->
+        <div class="flex items-center gap-3 px-3 py-1.5 rounded-xl bg-charcoal-850 border border-charcoal-700 text-xs">
+          <div>
+            <span class="text-stone-400 block text-[10px] uppercase tracking-wider">Record</span>
+            <span id="headerRecord" class="font-bold text-emerald-400">8W – 5L</span>
+          </div>
+          <div class="h-6 w-px bg-charcoal-700"></div>
+          <div>
+            <span class="text-stone-400 block text-[10px] uppercase tracking-wider">Total Pins</span>
+            <span id="headerPins" class="font-bold text-white">3,507 <span class="text-emerald-400 font-semibold">(+22)</span></span>
+          </div>
+          <div class="h-6 w-px bg-charcoal-700"></div>
+          <div>
+            <span class="text-stone-400 block text-[10px] uppercase tracking-wider">Fine Pot</span>
+            <span id="headerFines" class="font-bold text-lime-400">£113.80</span>
+          </div>
+        </div>
+
+        <!-- Desktop Sync Status + Manual Refresh -->
+        <div class="hidden md:flex items-center gap-2">
+          <span id="syncBadgeDesktop" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold bg-charcoal-800 text-stone-300 border border-charcoal-600">
+            <span id="syncDotDesktop" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span id="syncTextDesktop">Syncing Sheet...</span>
+          </span>
+          <button onclick="manualRefreshData()" title="Force refresh live spreadsheet data" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 text-xs font-semibold transition active:scale-95 cursor-pointer">
+            <svg id="refreshIconDesktop" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Refresh</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2.5 pt-1" aria-label="Dashboard Sections">
+      <button data-tab="overview" onclick="switchTab('overview')" class="tab-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-emerald-600 text-white shadow-sm shadow-emerald-950">
+        Overview
+      </button>
+      <button data-tab="fixtures" onclick="switchTab('fixtures')" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-charcoal-800/80 text-stone-300 hover:bg-charcoal-700 hover:text-white">
+        Fixtures &amp; Results
+      </button>
+      <button data-tab="players" onclick="switchTab('players')" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-charcoal-800/80 text-stone-300 hover:bg-charcoal-700 hover:text-white">
+        Player Stats
+      </button>
+      <button data-tab="fines" onclick="switchTab('fines')" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-charcoal-800/80 text-stone-300 hover:bg-charcoal-700 hover:text-white">
+        Fines &amp; Calculator
+      </button>
+    </nav>
+  </header>
+
+  <!-- Toast / Status Notification Banner (Replaces alert) -->
+  <div id="toastBanner" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 pt-3 relative z-10">
+    <div id="toastInner" class="px-4 py-2.5 rounded-xl bg-charcoal-800 border border-emerald-500/40 text-xs sm:text-sm text-emerald-200 flex items-center justify-between gap-3">
+      <span id="toastMessage">Live data updated.</span>
+      <button onclick="hideToast()" class="text-stone-400 hover:text-white font-bold px-1.5">&times;</button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+
+      <!-- Top Hero Banner: Next Fixture & Recent Form -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+
+        <!-- Next Fixture Card (2 cols on lg) -->
+        <div class="lg:col-span-2 rounded-2xl bg-gradient-to-br from-charcoal-800 via-charcoal-850 to-charcoal-900 border border-emerald-500/35 p-5 sm:p-6 shadow-xl relative overflow-hidden">
+          <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+              Next Fixture
+            </span>
+            <span id="nextFixtureMeta" class="text-xs font-medium text-stone-400">Round LG15 &bull; Away Match</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-2">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-stone-400 font-semibold">Caerphilly Knights vs</p>
+              <h2 id="nextOpponent" class="text-2xl sm:text-3xl font-black text-white tracking-tight mt-0.5">Pontyclun RFC</h2>
+              <div class="flex flex-wrap items-center gap-2 mt-3">
+                <span id="nextVenueBadge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                  Away Fixture
+                </span>
+                <span id="nextRoundBadge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-charcoal-700 text-stone-200 border border-charcoal-600">
+                  Round LG15
+                </span>
+                <span id="remainingCountBadge" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-charcoal-900/90 text-stone-400 border border-charcoal-700">
+                  16 Fixtures Remaining
+                </span>
+              </div>
+            </div>
+
+            <div class="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-2 pt-3 sm:pt-0 border-t sm:border-t-0 border-charcoal-700/70">
+              <button onclick="switchTab('fixtures')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-md shadow-emerald-950 cursor-pointer">
+                View Full Schedule &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Last 5 Results Form Strip -->
+        <div class="rounded-2xl bg-charcoal-850 border border-charcoal-700 p-5 sm:p-6 flex flex-col justify-between shadow-lg">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-stone-300">Recent Form</h3>
+              <span class="text-xs text-stone-400">Last 5 Matches</span>
+            </div>
+            <p id="formSummaryText" class="text-xs text-stone-400 mb-4">Latest result: 291–289 Win vs P.I.A.C.S.</p>
+
+            <div id="formStripContainer" class="grid grid-cols-5 gap-2">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="mt-5 pt-3.5 border-t border-charcoal-700/80 flex items-center justify-between text-xs">
+            <span class="text-stone-400">Home / Away Split</span>
+            <span id="homeAwaySplitText" class="font-semibold text-emerald-400">5W Home &bull; 3W Away</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 4 Season Summary Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        <div class="rounded-2xl bg-charcoal-850 border border-charcoal-700 p-4 sm:p-5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-stone-400">Matches Played</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="statMatchesPlayed" class="text-2xl sm:text-3xl font-black text-white">13</span>
+            <span id="statMatchesTotal" class="text-xs font-medium text-stone-400">/ 29</span>
+          </div>
+          <p id="statRecordBreakdown" class="text-xs text-emerald-400 font-medium mt-1.5">8 Wins &bull; 0 Draws &bull; 5 Losses</p>
+        </div>
+
+        <div class="rounded-2xl bg-charcoal-850 border border-charcoal-700 p-4 sm:p-5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-stone-400">Win Rate</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="statWinRate" class="text-2xl sm:text-3xl font-black text-emerald-400">61.5%</span>
+          </div>
+          <p id="statPinDiff" class="text-xs text-stone-300 font-medium mt-1.5">Pin Diff: +22 (3,507 – 3,485)</p>
+        </div>
+
+        <div class="rounded-2xl bg-charcoal-850 border border-charcoal-700 p-4 sm:p-5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-stone-400">Highest Team Score</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="statHighScore" class="text-2xl sm:text-3xl font-black text-white">293</span>
+            <span class="text-xs font-medium text-emerald-400">pins</span>
+          </div>
+          <p id="statHighScoreOpp" class="text-xs text-stone-400 mt-1.5 truncate">vs Senghenydd Cons Exiles (LG08)</p>
+        </div>
+
+        <div class="rounded-2xl bg-charcoal-850 border border-charcoal-700 p-4 sm:p-5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-stone-400">Squad Fine Pot</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="statFinePot" class="text-2xl sm:text-3xl font-black text-lime-400">£113.80</span>
+          </div>
+          <p id="statTopFinePlayer" class="text-xs text-stone-400 mt-1.5 truncate">Leader: Steve Parfitt (£13.40)</p>
+        </div>
+      </div>
+
+      <!-- Mini Spotlight: Top Averages & Top Fines -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Top 5 Averages Card -->
+        <div class="rounded-2xl bg-charcoal-850 border border-charcoal-700 p-5">
+          <div class="flex items-center justify-between mb-3.5">
+            <div>
+              <h3 class="text-base font-bold text-white">Top Pin Averages</h3>
+              <p class="text-xs text-stone-400">Season leaderboard by average score</p>
+            </div>
+            <button onclick="switchTab('players')" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 cursor-pointer">
+              Full Table &rarr;
+            </button>
+          </div>
+          <div id="overviewTopAverages" class="space-y-2.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Top 5 Fine Contributors Card -->
+        <div class="rounded-2xl bg-charcoal-850 border border-charcoal-700 p-5">
+          <div class="flex items-center justify-between mb-3.5">
+            <div>
+              <h3 class="text-base font-bold text-white">Top Fine Contributors</h3>
+              <p class="text-xs text-stone-400">Bolters (£0.20), Off-Alleys (£1), Sunshines (£1)</p>
+            </div>
+            <button onclick="switchTab('fines')" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 cursor-pointer">
+              Fine Tracker &rarr;
+            </button>
+          </div>
+          <div id="overviewTopFines" class="space-y-2.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 2: FIXTURES & RESULTS ==================== -->
+    <section id="tab-fixtures" class="tab-panel hidden space-y-4">
+      <div class="rounded-2xl bg-charcoal-850 border border-charcoal-700 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-white">2026–2027 Fixtures &amp; Results</h2>
+          <p id="fixturesSubtitle" class="text-xs text-stone-400">Showing all 29 league and cup matches</p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button onclick="setFixtureFilter('all')" data-filter="all" class="fixture-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white transition cursor-pointer">
+            All (29)
+          </button>
+          <button onclick="setFixtureFilter('played')" data-filter="played" class="fixture-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-charcoal-800 text-stone-300 hover:bg-charcoal-700 transition cursor-pointer">
+            Completed (13)
+          </button>
+          <button onclick="setFixtureFilter('upcoming')" data-filter="upcoming" class="fixture-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-charcoal-800 text-stone-300 hover:bg-charcoal-700 transition cursor-pointer">
+            Upcoming (16)
+          </button>
+          <button onclick="setFixtureFilter('win')" data-filter="win" class="fixture-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-charcoal-800 text-stone-300 hover:bg-charcoal-700 transition cursor-pointer">
+            Wins (8)
+          </button>
+          <button onclick="setFixtureFilter('loss')" data-filter="loss" class="fixture-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-charcoal-800 text-stone-300 hover:bg-charcoal-700 transition cursor-pointer">
+            Losses (5)
+          </button>
+        </div>
+      </div>
+
+      <!-- Fixtures Table / Cards -->
+      <div class="rounded-2xl bg-charcoal-850 border border-charcoal-700 overflow-hidden shadow-lg">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-charcoal-700 bg-charcoal-900/80 text-[11px] font-bold uppercase tracking-wider text-stone-400">
+                <th class="py-3.5 px-4">Round</th>
+                <th class="py-3.5 px-4">Opponent</th>
+                <th class="py-3.5 px-3 text-center">Venue</th>
+                <th class="py-3.5 px-3 text-right">Knights</th>
+                <th class="py-3.5 px-3 text-right">Opp. Score</th>
+                <th class="py-3.5 px-3 text-right">Diff</th>
+                <th class="py-3.5 px-4 text-center">Result</th>
+              </tr>
+            </thead>
+            <tbody id="fixturesTableBody" class="divide-y divide-charcoal-700/60 text-sm">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PLAYER STATS ==================== -->
+    <section id="tab-players" class="tab-panel hidden space-y-4">
+      <div class="rounded-2xl bg-charcoal-850 border border-charcoal-700 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-white">Squad Statistics</h2>
+          <p class="text-xs text-stone-400">Click any column header to sort &bull; Live synced with Player Summary</p>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full sm:w-64">
+          <input id="playerSearchInput" type="text" oninput="renderPlayersTable()" placeholder="Search player name..." class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-charcoal-900 border border-charcoal-600 text-xs sm:text-sm text-white placeholder-stone-500 focus:outline-none focus:border-emerald-500" />
+          <svg class="w-4 h-4 text-stone-500 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-charcoal-850 border border-charcoal-700 overflow-hidden shadow-lg">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-charcoal-700 bg-charcoal-900/80 text-[11px] font-bold uppercase tracking-wider text-stone-400 select-none">
+                <th class="py-3.5 px-4">Player</th>
+                <th onclick="sortPlayers('games')" class="py-3.5 px-3 text-right cursor-pointer hover:text-emerald-400 transition">Games <span id="sort-games"></span></th>
+                <th onclick="sortPlayers('average')" class="py-3.5 px-3 text-right cursor-pointer hover:text-emerald-400 transition text-emerald-400">Average <span id="sort-average">&darr;</span></th>
+                <th onclick="sortPlayers('high')" class="py-3.5 px-3 text-right cursor-pointer hover:text-emerald-400 transition">High <span id="sort-high"></span></th>
+                <th onclick="sortPlayers('low')" class="py-3.5 px-3 text-right cursor-pointer hover:text-emerald-400 transition">Low <span id="sort-low"></span></th>
+                <th onclick="sortPlayers('totalPins')" class="py-3.5 px-3 text-right cursor-pointer hover:text-emerald-400 transition">Total Pins <span id="sort-totalPins"></span></th>
+                <th onclick="sortPlayers('bolters')" class="py-3.5 px-3 text-right cursor-pointer hover:text-emerald-400 transition">Bolters <span id="sort-bolters"></span></th>
+                <th onclick="sortPlayers('offAlleys')" class="py-3.5 px-3 text-right cursor-pointer hover:text-emerald-400 transition">Off Alleys <span id="sort-offAlleys"></span></th>
+                <th onclick="sortPlayers('sunshines')" class="py-3.5 px-4 text-right cursor-pointer hover:text-emerald-400 transition">Sunshines <span id="sort-sunshines"></span></th>
+              </tr>
+            </thead>
+            <tbody id="playersTableBody" class="divide-y divide-charcoal-700/60 text-sm">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: FINES & CALCULATOR ==================== -->
+    <section id="tab-fines" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Fines Leaderboard (2 cols) -->
+        <div class="lg:col-span-2 rounded-2xl bg-charcoal-850 border border-charcoal-700 p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-bold text-white">Squad Fines Leaderboard</h2>
+              <p class="text-xs text-stone-400">Breakdown across Games 1–10, Games 11–20, and Games 21–End</p>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-charcoal-900 border border-charcoal-700 text-xs font-bold text-lime-400">
+              Total Pot: <span id="finesTabTotalPot">£113.80</span>
+            </div>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap items-center gap-4 text-xs text-stone-300 pt-1">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-sm bg-emerald-500 inline-block"></span>
+              Games 1–10 (<span id="finesBlock1Total">£92.60</span>)
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-sm bg-lime-400 inline-block"></span>
+              Games 11–20 (<span id="finesBlock2Total">£21.20</span>)
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-sm bg-teal-400 inline-block"></span>
+              Games 21–End (<span id="finesBlock3Total">£0.00</span>)
+            </span>
+          </div>
+
+          <!-- Stacked Bars List -->
+          <div id="finesLeaderboardContainer" class="space-y-3 pt-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Match-Night Fine Calculator (1 col) -->
+        <div class="rounded-2xl bg-charcoal-850 border border-emerald-500/35 p-5 sm:p-6 flex flex-col justify-between space-y-5 h-fit">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-2">
+              Match Night Tool
+            </span>
+            <h3 class="text-lg font-bold text-white">Quick Fine Calculator</h3>
+            <p class="text-xs text-stone-400 mt-0.5">Tally up a player's Friday night fines on the spot.</p>
+
+            <div class="space-y-4 mt-5">
+              <!-- Bolters (£0.20) -->
+              <div class="p-3.5 rounded-xl bg-charcoal-900 border border-charcoal-700 flex items-center justify-between">
+                <div>
+                  <span class="text-sm font-bold text-white block">Bolters</span>
+                  <span class="text-xs text-stone-400">£0.20 each</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <button onclick="adjustCalc('bolters', -1)" class="w-8 h-8 rounded-lg bg-charcoal-800 hover:bg-charcoal-700 text-white font-bold border border-charcoal-600 cursor-pointer">&minus;</button>
+                  <span id="calcBoltersVal" class="w-6 text-center font-bold text-white">0</span>
+                  <button onclick="adjustCalc('bolters', 1)" class="w-8 h-8 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold cursor-pointer">+</button>
+                </div>
+              </div>
+
+              <!-- Off-Alleys (£1.00) -->
+              <div class="p-3.5 rounded-xl bg-charcoal-900 border border-charcoal-700 flex items-center justify-between">
+                <div>
+                  <span class="text-sm font-bold text-white block">Off-Alleys</span>
+                  <span class="text-xs text-stone-400">£1.00 each</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <button onclick="adjustCalc('offAlleys', -1)" class="w-8 h-8 rounded-lg bg-charcoal-800 hover:bg-charcoal-700 text-white font-bold border border-charcoal-600 cursor-pointer">&minus;</button>
+                  <span id="calcOffAlleysVal" class="w-6 text-center font-bold text-white">0</span>
+                  <button onclick="adjustCalc('offAlleys', 1)" class="w-8 h-8 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold cursor-pointer">+</button>
+                </div>
+              </div>
+
+              <!-- Sunshines (£1.00) -->
+              <div class="p-3.5 rounded-xl bg-charcoal-900 border border-charcoal-700 flex items-center justify-between">
+                <div>
+                  <span class="text-sm font-bold text-white block">Sunshines</span>
+                  <span class="text-xs text-stone-400">£1.00 each</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <button onclick="adjustCalc('sunshines', -1)" class="w-8 h-8 rounded-lg bg-charcoal-800 hover:bg-charcoal-700 text-white font-bold border border-charcoal-600 cursor-pointer">&minus;</button>
+                  <span id="calcSunshinesVal" class="w-6 text-center font-bold text-white">0</span>
+                  <button onclick="adjustCalc('sunshines', 1)" class="w-8 h-8 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold cursor-pointer">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-charcoal-700">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs uppercase tracking-wider font-semibold text-stone-400">Match Fine Due</span>
+              <span id="calcTotalDisplay" class="text-2xl font-black text-lime-400">£0.00</span>
+            </div>
+            <button onclick="resetCalc()" class="w-full py-2.5 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 text-stone-300 text-xs font-semibold border border-charcoal-600 transition cursor-pointer">
+              Reset Counter
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-charcoal-800 bg-charcoal-900/70 py-4 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+      <span>Caerphilly Knights Skittles Club &bull; 2026–2027 Season Hub</span>
+      <span id="lastSyncedFooter">Last synced: Checking live feed...</span>
+    </div>
+  </footer>
+
+  <!-- APPLICATION SCRIPT -->
+  <script>
+    // =========================================================================
+    // 1. PUBLISHED GOOGLE SHEETS CSV ENDPOINTS (Updated Live URLs)
+    // =========================================================================
+    const FIXTURE_INDEX_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ6I-C7wYFr_qwogItoRwU4_-hLqC0od2nh1AM3zrEJAs8uAPOFidWCGo0mkRSEmiLom1VAe0Ie0NDu/pub?gid=920003&single=true&output=csv";
+    const PLAYER_SUMMARY_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ6I-C7wYFr_qwogItoRwU4_-hLqC0od2nh1AM3zrEJAs8uAPOFidWCGo0mkRSEmiLom1VAe0Ie0NDu/pub?gid=831489574&single=true&output=csv";
+
+    // =========================================================================
+    // 2. BUILT-IN SNAPSHOT FALLBACK DATA (Updated through LG13 vs P.I.A.C.S.)
+    // =========================================================================
+    const FALLBACK_FIXTURES = [
+      { round: "LG02", opponent: "Llanharry Phoenix Knights", venue: "Away", score: 288, oppScore: 260, diff: 28, result: "Win", status: "played" },
+      { round: "LG03", opponent: "Rogues", venue: "Home", score: 281, oppScore: 286, diff: -5, result: "Loss", status: "played" },
+      { round: "LG01", opponent: "Rumney B", venue: "Home", score: 283, oppScore: 275, diff: 8, result: "Win", status: "played" },
+      { round: "LG04", opponent: "Toby Jugs Sparrows", venue: "Away", score: 265, oppScore: 248, diff: 17, result: "Win", status: "played" },
+      { round: "LG05", opponent: "Ruperra Rovers", venue: "Home", score: 255, oppScore: 275, diff: -20, result: "Loss", status: "played" },
+      { round: "LG06", opponent: "Top Club", venue: "Away", score: 255, oppScore: 246, diff: 9, result: "Win", status: "played" },
+      { round: "LG07", opponent: "Aber Hotel", venue: "Home", score: 242, oppScore: 233, diff: 9, result: "Win", status: "played" },
+      { round: "LG08", opponent: "Senghenydd Cons Exiles", venue: "Away", score: 293, oppScore: 258, diff: 35, result: "Win", status: "played" },
+      { round: "CUP01", opponent: "Buzzards", venue: "Home", score: 262, oppScore: 299, diff: -37, result: "Loss", status: "played" },
+      { round: "LG09", opponent: "Legion Wanderers", venue: "Home", score: 261, oppScore: 270, diff: -9, result: "Loss", status: "played" },
+      { round: "LG10", opponent: "Nothing Too Serious", venue: "Away", score: 273, oppScore: 264, diff: 9, result: "Win", status: "played" },
+      { round: "LG12", opponent: "Taffs Well Glamours", venue: "Away", score: 258, oppScore: 282, diff: -24, result: "Loss", status: "played" },
+      { round: "LG13", opponent: "P.I.A.C.S.", venue: "Home", score: 291, oppScore: 289, diff: 2, result: "Win", status: "played" },
+      // Upcoming Fixtures (LG15 - LG32)
+      { round: "LG15", opponent: "Pontyclun RFC", venue: "Away", score: null, oppScore: null, diff: null, result: "Upcoming", status: "upcoming" },
+      { round: "LG16", opponent: "Taffs Well Tigers", venue: "Home", score: null, oppScore: null, diff: null, result: "Upcoming", status: "upcoming" },
+      { round: "LG17", opponent: "Rumney B", venue: "Away", score: null, oppScore: null, diff: null, result: "Upcoming", status: "upcoming" },
+      { round: "LG18", opponent: "Llanharry Phoenix Knights", venue: "Home", score: null, oppScore: null, diff: null, result: "Upcoming", status: "upcoming" },
+      { round: "LG19", opponent: "Rogues", venue: "Away", score: null, oppScore: null, diff: null, result: "Upcoming", status: "upcoming" },
+      { round: "LG20", opponent: "Toby Jugs Sparrows", venue: "Home", score: null, oppScore: null, diff: null, result: "Upcoming", status: "upcoming" },
+      { round: "LG21", opponent: "Ruperra Rovers", venue: "Away", score: null, oppScore: null, diff: null, result: "Upcoming", status: "upcoming" },
+      { round: "LG22", opponent: "Top Club", venue: "Home", score: null, oppScore: null, diff: null, result: "Upcoming", status: "upcoming" },
+      { round: "LG23", opponent: "Aber Hotel", venue: "Away", score: null, oppScore: null, diff: null, result: "Upcoming", status: "upcoming" },
+      { round: "LG24", opponent: "Senghenydd Cons Exiles", venue: "Home", score: null, oppScore: null, diff: null, result: "Upcoming", status: "upcoming" },
+      { round: "LG25", opponent: "Legion Wanderers", venue: "Away", score: null, oppScore: null, diff: null, result: "Upcoming", status: "upcoming" },
+      { round: "LG26", opponent: "Nothing Too Serious", venue: "Home", score: null, oppScore: null, diff: null, result: "Upcoming", status: "upcoming" },
+      { round: "LG28", opponent: "Taffs Well Glamours", venue: "Home", score: null, oppScore: null, diff: null, result: "Upcoming", status: "upcoming" },
+      { round: "LG29", opponent: "P.I.A.C.S.", venue: "Away", score: null, oppScore: null, diff: null, result: "Upcoming", status: "upcoming" },
+      { round: "LG31", opponent: "Pontyclun RFC", venue: "Home", score: null, oppScore: null, diff: null, result: "Upcoming", status: "upcoming" },
+      { round: "LG32", opponent: "Taffs Well Tigers", venue: "Away", score: null, oppScore: null, diff: null, result: "Upcoming", status: "upcoming" }
+    ];
+
+    const FALLBACK_PLAYERS = [
+      { name: "Steve Parfitt", games: 6, average: 26.83, high: 32, low: 21, totalPins: 161, bolters: 22, offAlleys: 7, sunshines: 2, fines1_10: 10.80, fines11_20: 2.60, fines21_end: 0.00, totalFines: 13.40 },
+      { name: "Adam Blackwell", games: 10, average: 25.90, high: 31, low: 20, totalPins: 259, bolters: 44, offAlleys: 2, sunshines: 1, fines1_10: 7.60, fines11_20: 3.00, fines21_end: 0.00, totalFines: 10.60 },
+      { name: "Ceri Jones", games: 11, average: 25.45, high: 30, low: 20, totalPins: 280, bolters: 52, offAlleys: 1, sunshines: 1, fines1_10: 9.00, fines11_20: 1.40, fines21_end: 0.00, totalFines: 10.40 },
+      { name: "Phil Griffiths", games: 10, average: 25.30, high: 30, low: 19, totalPins: 253, bolters: 36, offAlleys: 2, sunshines: 1, fines1_10: 6.40, fines11_20: 3.40, fines21_end: 0.00, totalFines: 9.80 },
+      { name: "Rob Parfitt", games: 10, average: 25.10, high: 29, low: 20, totalPins: 251, bolters: 42, offAlleys: 3, sunshines: 0, fines1_10: 8.40, fines11_20: 0.40, fines21_end: 0.00, totalFines: 8.80 },
+      { name: "Shane Parfitt", games: 8, average: 24.88, high: 29, low: 19, totalPins: 199, bolters: 38, offAlleys: 2, sunshines: 0, fines1_10: 7.20, fines11_20: 0.00, fines21_end: 0.00, totalFines: 7.20 },
+      { name: "Jamie Cunningham", games: 12, average: 24.75, high: 30, low: 18, totalPins: 297, bolters: 42, offAlleys: 1, sunshines: 1, fines1_10: 6.20, fines11_20: 0.80, fines21_end: 0.00, totalFines: 7.00 },
+      { name: "Mike Jorgensen", games: 5, average: 24.60, high: 28, low: 21, totalPins: 123, bolters: 28, offAlleys: 2, sunshines: 0, fines1_10: 6.00, fines11_20: 0.80, fines21_end: 0.00, totalFines: 6.80 },
+      { name: "Jonathan Cross", games: 11, average: 24.45, high: 29, low: 19, totalPins: 269, bolters: 42, offAlleys: 0, sunshines: 0, fines1_10: 4.20, fines11_20: 2.40, fines21_end: 0.00, totalFines: 6.60 },
+      { name: "Darren Summers", games: 8, average: 24.38, high: 28, low: 19, totalPins: 195, bolters: 23, offAlleys: 2, sunshines: 0, fines1_10: 5.00, fines11_20: 1.00, fines21_end: 0.00, totalFines: 6.00 },
+      { name: "Rhys Mellor", games: 6, average: 24.17, high: 27, low: 20, totalPins: 145, bolters: 23, offAlleys: 1, sunshines: 0, fines1_10: 3.60, fines11_20: 2.40, fines21_end: 0.00, totalFines: 6.00 },
+      { name: "David Llewellyn", games: 7, average: 24.00, high: 28, low: 19, totalPins: 168, bolters: 27, offAlleys: 0, sunshines: 0, fines1_10: 4.40, fines11_20: 0.00, fines21_end: 0.00, totalFines: 4.40 },
+      { name: "Steve Apsey", games: 8, average: 23.88, high: 27, low: 19, totalPins: 191, bolters: 23, offAlleys: 1, sunshines: 0, fines1_10: 3.40, fines11_20: 1.00, fines21_end: 0.00, totalFines: 4.40 },
+      { name: "Gareth Willmott", games: 8, average: 23.75, high: 27, low: 18, totalPins: 190, bolters: 34, offAlleys: 0, sunshines: 0, fines1_10: 3.20, fines11_20: 1.00, fines21_end: 0.00, totalFines: 4.20 },
+      { name: "Kevin Davies", games: 6, average: 23.50, high: 27, low: 19, totalPins: 141, bolters: 24, offAlleys: 0, sunshines: 0, fines1_10: 2.40, fines11_20: 0.80, fines21_end: 0.00, totalFines: 3.20 },
+      { name: "Terry Brooks", games: 4, average: 23.25, high: 26, low: 20, totalPins: 93, bolters: 19, offAlleys: 0, sunshines: 1, fines1_10: 2.80, fines11_20: 0.00, fines21_end: 0.00, totalFines: 2.80 },
+      { name: "Antoni Jones", games: 3, average: 22.67, high: 25, low: 20, totalPins: 68, bolters: 10, offAlleys: 0, sunshines: 0, fines1_10: 1.00, fines11_20: 0.20, fines21_end: 0.00, totalFines: 1.20 },
+      { name: "Paul Boundy", games: 2, average: 22.50, high: 24, low: 21, totalPins: 45, bolters: 7, offAlleys: 0, sunshines: 0, fines1_10: 1.00, fines11_20: 0.00, fines21_end: 0.00, totalFines: 1.00 }
+    ];
+
+    // =========================================================================
+    // 3. APPLICATION STATE
+    // =========================================================================
+    let appState = {
+      fixtures: [...FALLBACK_FIXTURES],
+      players: [...FALLBACK_PLAYERS],
+      fixtureFilter: 'all',
+      playerSortKey: 'average',
+      playerSortAsc: false,
+      calc: { bolters: 0, offAlleys: 0, sunshines: 0 },
+      isLive: false
+    };
+
+    // =========================================================================
+    // 4. ROBUST CSV PARSER (Handles UTF-8 BOM, Quoted Strings, Empty Lines)
+    // =========================================================================
+    function parseCSV(text) {
+      // Strip UTF-8 BOM if present
+      const cleanText = text.replace(/^\uFEFF/, '');
+      const rows = [];
+      let currentRow = [];
+      let currentVal = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < cleanText.length; i++) {
+        const char = cleanText[i];
+        const nextChar = cleanText[i + 1];
+
+        if (char === '"') {
+          if (inQuotes && nextChar === '"') {
+            currentVal += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (char === ',' && !inQuotes) {
+          currentRow.push(currentVal.trim());
+          currentVal = '';
+        } else if ((char === '\n' || (char === '\r' && nextChar === '\n')) && !inQuotes) {
+          if (char === '\r') i++;
+          currentRow.push(currentVal.trim());
+          if (currentRow.some(cell => cell !== '')) {
+            rows.push(currentRow);
+          }
+          currentRow = [];
+          currentVal = '';
+        } else {
+          currentVal += char;
+        }
+      }
+
+      if (currentVal !== '' || currentRow.length > 0) {
+        currentRow.push(currentVal.trim());
+        if (currentRow.some(cell => cell !== '')) {
+          rows.push(currentRow);
+        }
+      }
+      return rows;
+    }
+
+    function normalizeHeader(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[£⭣↓↑]/g, '')
+        .replace(/[–—]/g, '-')
+        .replace(/[^a-z0-9-]/g, '')
+        .trim();
+    }
+
+    function parseNum(val) {
+      if (val === null || val === undefined || val === '') return null;
+      const cleaned = String(val).replace(/[£,]/g, '').trim();
+      if (cleaned === '' || cleaned === '-' || isNaN(Number(cleaned))) return null;
+      return Number(cleaned);
+    }
+
+    // =========================================================================
+    // 5. LIVE DATA PARSERS FOR FIXTURE INDEX & PLAYER SUMMARY
+    // =========================================================================
+    function parseFixtureIndexCSV(csvText) {
+      const rows = parseCSV(csvText);
+      if (rows.length < 2) return null;
+
+      // Locate header row containing "opponent" and "round"
+      let headerIdx = -1;
+      let colMap = {};
+
+      for (let r = 0; r < Math.min(rows.length, 10); r++) {
+        const normRow = rows[r].map(normalizeHeader);
+        const oppIdx = normRow.findIndex(h => h === 'opponent');
+        const roundIdx = normRow.findIndex(h => h === 'round');
+        if (oppIdx !== -1 && roundIdx !== -1) {
+          headerIdx = r;
+          colMap = {
+            opponent: oppIdx,
+            round: roundIdx,
+            venue: normRow.findIndex(h => h.includes('home') || h.includes('away') || h === 'venue'),
+            score: normRow.findIndex(h => h === 'score' || h === 'knightsscore' || h === 'caerphillyscore'),
+            oppScore: normRow.findIndex(h => h === 'oppscore' || h === 'opponentscore' || h === 'awayscore'),
+            diff: normRow.findIndex(h => h === 'scorediff' || h === 'diff' || h === 'difference'),
+            result: normRow.findIndex(h => h === 'result' || h === 'outcome')
+          };
+          break;
+        }
+      }
+
+      if (headerIdx === -1) return null;
+
+      // Positional fallbacks if headers shifted
+      if (colMap.venue === -1) colMap.venue = colMap.round + 1;
+      if (colMap.score === -1) colMap.score = colMap.venue + 2;
+      if (colMap.oppScore === -1) colMap.oppScore = colMap.score + 1;
+      if (colMap.diff === -1) colMap.diff = colMap.oppScore + 1;
+      if (colMap.result === -1) colMap.result = colMap.diff + 1;
+
+      const parsedFixtures = [];
+
+      for (let i = headerIdx + 1; i < rows.length; i++) {
+        const row = rows[i];
+        const opponent = (row[colMap.opponent] || '').trim();
+        const round = (row[colMap.round] || '').trim();
+
+        // Skip summary/total rows (e.g. Row 34: 3507 | 3485 | 22 | 08-00-05) or blank rows
+        if (!opponent || !round) continue;
+        if (/^(total|summary|average)/i.test(opponent)) continue;
+        if (/^\d{2}-\d{2}-\d{2}$/.test(row[colMap.result] || '')) continue;
+
+        const venueRaw = (row[colMap.venue] || 'Home').trim();
+        const venue = /away/i.test(venueRaw) ? 'Away' : 'Home';
+
+        let score = parseNum(row[colMap.score]);
+        let oppScore = parseNum(row[colMap.oppScore]);
+        let diff = parseNum(row[colMap.diff]);
+        const resultRaw = (row[colMap.result] || '').trim();
+
+        // Determine if played vs unplayed ("Win/Draw/Loss" indicates unplayed)
+        const isUnplayedPlaceholder = /win\/draw\/loss/i.test(resultRaw) || resultRaw === '';
+        const explicitResultMatch = resultRaw.match(/^(win|loss|draw)$/i);
+
+        let status = 'upcoming';
+        let result = 'Upcoming';
+
+        if (!isUnplayedPlaceholder && explicitResultMatch) {
+          status = 'played';
+          result = explicitResultMatch[1].charAt(0).toUpperCase() + explicitResultMatch[1].slice(1).toLowerCase();
+        } else if (score !== null && score > 0 && oppScore !== null && oppScore > 0) {
+          status = 'played';
+          if (score > oppScore) result = 'Win';
+          else if (score < oppScore) result = 'Loss';
+          else result = 'Draw';
+        }
+
+        // Cross-calculate missing score / oppScore / diff so null never displays on played games
+        if (status === 'played') {
+          if (score !== null && diff !== null && oppScore === null) {
+            oppScore = score - diff;
+          } else if (oppScore !== null && diff !== null && score === null) {
+            score = oppScore + diff;
+          } else if (score !== null && oppScore !== null && diff === null) {
+            diff = score - oppScore;
+          }
+        } else {
+          score = null;
+          oppScore = null;
+          diff = null;
+        }
+
+        parsedFixtures.push({
+          round,
+          opponent,
+          venue,
+          score,
+          oppScore,
+          diff,
+          result,
+          status
+        });
+      }
+
+      return parsedFixtures.length > 0 ? parsedFixtures : null;
+    }
+
+    function parsePlayerSummaryCSV(csvText) {
+      const rows = parseCSV(csvText);
+      if (rows.length < 2) return null;
+
+      let headerIdx = -1;
+      let colMap = {};
+
+      for (let r = 0; r < Math.min(rows.length, 10); r++) {
+        const normRow = rows[r].map(normalizeHeader);
+        const playerIdx = normRow.findIndex(h => h === 'player' || h === 'playername' || h === 'name');
+        const avgIdx = normRow.findIndex(h => h.startsWith('average') || h === 'avg');
+        if (playerIdx !== -1 && avgIdx !== -1) {
+          headerIdx = r;
+          colMap = {
+            name: playerIdx,
+            games: normRow.findIndex(h => h.startsWith('games') || h === 'played' || h === 'gp'),
+            average: avgIdx,
+            high: normRow.findIndex(h => h === 'high' || h === 'highscore' || h === 'max'),
+            low: normRow.findIndex(h => h === 'low' || h === 'lowscore' || h === 'min'),
+            totalPins: normRow.findIndex(h => h === 'totalpins' || h === 'pins' || h === 'total'),
+            bolters: normRow.findIndex(h => h.startsWith('bolter')),
+            offAlleys: normRow.findIndex(h => h.startsWith('offalley')),
+            sunshines: normRow.findIndex(h => h.startsWith('sunshine')),
+            fines1_10: normRow.findIndex(h => h.includes('1-10')),
+            fines11_20: normRow.findIndex(h => h.includes('11-20')),
+            fines21_end: normRow.findIndex(h => h.includes('21-')),
+            totalFines: normRow.findIndex(h => h === 'totalfines' || h === 'fines')
+          };
+          break;
+        }
+      }
+
+      if (headerIdx === -1) return null;
+
+      const parsedPlayers = [];
+
+      for (let i = headerIdx + 1; i < rows.length; i++) {
+        const row = rows[i];
+        const name = (row[colMap.name] || '').trim();
+
+        // Skip empty, total, or squad summary rows
+        if (!name) continue;
+        if (/^(total|squad|average|summary)/i.test(name)) continue;
+
+        const games = parseNum(row[colMap.games]) ?? 0;
+        const average = parseNum(row[colMap.average]) ?? 0;
+        const high = parseNum(row[colMap.high]) ?? 0;
+        const low = parseNum(row[colMap.low]) ?? 0;
+        const totalPins = parseNum(row[colMap.totalPins]) ?? 0;
+        const bolters = parseNum(row[colMap.bolters]) ?? 0;
+        const offAlleys = parseNum(row[colMap.offAlleys]) ?? 0;
+        const sunshines = parseNum(row[colMap.sunshines]) ?? 0;
+
+        const fines1_10 = colMap.fines1_10 !== -1 ? (parseNum(row[colMap.fines1_10]) ?? 0) : 0;
+        const fines11_20 = colMap.fines11_20 !== -1 ? (parseNum(row[colMap.fines11_20]) ?? 0) : 0;
+        const fines21_end = colMap.fines21_end !== -1 ? (parseNum(row[colMap.fines21_end]) ?? 0) : 0;
+        let totalFines = colMap.totalFines !== -1 ? parseNum(row[colMap.totalFines]) : null;
+        if (totalFines === null) {
+          totalFines = Number((fines1_10 + fines11_20 + fines21_end).toFixed(2));
+        }
+
+        parsedPlayers.push({
+          name,
+          games,
+          average,
+          high,
+          low,
+          totalPins,
+          bolters,
+          offAlleys,
+          sunshines,
+          fines1_10,
+          fines11_20,
+          fines21_end,
+          totalFines
+        });
+      }
+
+      return parsedPlayers.length > 0 ? parsedPlayers : null;
+    }
+
+    // =========================================================================
+    // 6. CACHE-BUSTING LIVE FETCH & SYNC ENGINE
+    // =========================================================================
+    async function syncLiveSheets(isManual = false) {
+      setSyncUIState('syncing');
+      toggleSpinIcons(true);
+
+      try {
+        // Unique timestamp query parameter + no-store fetch option defeats mobile/browser caching
+        const cacheBuster = `&t=${Date.now()}`;
+        const [fixtureRes, playerRes] = await Promise.all([
+          fetch(FIXTURE_INDEX_CSV_URL + cacheBuster, { cache: 'no-store' }),
+          fetch(PLAYER_SUMMARY_CSV_URL + cacheBuster, { cache: 'no-store' })
+        ]);
+
+        if (!fixtureRes.ok || !playerRes.ok) {
+          throw new Error(`HTTP error (${fixtureRes.status} / ${playerRes.status})`);
+        }
+
+        const [fixtureCSV, playerCSV] = await Promise.all([
+          fixtureRes.text(),
+          playerRes.text()
+        ]);
+
+        const liveFixtures = parseFixtureIndexCSV(fixtureCSV);
+        const livePlayers = parsePlayerSummaryCSV(playerCSV);
+
+        if (liveFixtures && liveFixtures.length > 0) {
+          appState.fixtures = liveFixtures;
+        }
+        if (livePlayers && livePlayers.length > 0) {
+          appState.players = livePlayers;
+        }
+
+        if (liveFixtures || livePlayers) {
+          appState.isLive = true;
+          setSyncUIState('live');
+          const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          document.getElementById('lastSyncedFooter').textContent = `Live sync active • Updated at ${nowStr}`;
+          if (isManual) {
+            showToast(`Latest spreadsheet data synced at ${nowStr}.`);
+          }
+        } else {
+          throw new Error('Parsed CSV returned empty datasets.');
+        }
+      } catch (err) {
+        console.warn('Live sheet fetch fallback triggered:', err);
+        appState.isLive = false;
+        setSyncUIState('fallback');
+        document.getElementById('lastSyncedFooter').textContent = `Offline / Snapshot Mode (13-game baseline)`;
+        if (isManual) {
+          showToast('Could not reach Google Sheets right now — showing built-in 13-game snapshot.', true);
+        }
+      } finally {
+        toggleSpinIcons(false);
+        renderAll();
+      }
+    }
+
+    function manualRefreshData() {
+      syncLiveSheets(true);
+    }
+
+    function setSyncUIState(state) {
+      const configs = {
+        syncing: {
+          text: 'Syncing...',
+          dotClass: 'w-2 h-2 rounded-full bg-amber-400 animate-ping',
+          badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-semibold bg-charcoal-800 text-amber-300 border border-amber-500/30'
+        },
+        live: {
+          text: 'Live Sync Active',
+          dotClass: 'w-2 h-2 rounded-full bg-emerald-400',
+          badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-semibold bg-emerald-950/80 text-emerald-300 border border-emerald-500/40'
+        },
+        fallback: {
+          text: 'Snapshot Mode',
+          dotClass: 'w-2 h-2 rounded-full bg-amber-400',
+          badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-semibold bg-charcoal-800 text-amber-300 border border-amber-500/40'
+        }
+      };
+
+      const cfg = configs[state] || configs.fallback;
+
+      const desktopBadge = document.getElementById('syncBadgeDesktop');
+      const desktopDot = document.getElementById('syncDotDesktop');
+      const desktopText = document.getElementById('syncTextDesktop');
+      if (desktopBadge) {
+        desktopBadge.className = cfg.badgeClass;
+        desktopDot.className = cfg.dotClass;
+        desktopText.textContent = cfg.text;
+      }
+
+      const mobileBadge = document.getElementById('syncBadgeMobile');
+      const mobileDot = document.getElementById('syncDotMobile');
+      const mobileText = document.getElementById('syncTextMobile');
+      if (mobileBadge) {
+        mobileBadge.className = cfg.badgeClass;
+        mobileDot.className = cfg.dotClass;
+        mobileText.textContent = cfg.text;
+      }
+    }
+
+    function toggleSpinIcons(spinning) {
+      ['refreshIconDesktop', 'refreshIconMobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (spinning) el.classList.add('animate-spin-fast');
+        else el.classList.remove('animate-spin-fast');
+      });
+    }
+
+    function showToast(msg, isWarning = false) {
+      const banner = document.getElementById('toastBanner');
+      const inner = document.getElementById('toastInner');
+      const text = document.getElementById('toastMessage');
+      text.textContent = msg;
+      inner.className = isWarning
+        ? 'px-4 py-2.5 rounded-xl bg-charcoal-800 border border-amber-500/40 text-xs sm:text-sm text-amber-200 flex items-center justify-between gap-3'
+        : 'px-4 py-2.5 rounded-xl bg-charcoal-800 border border-emerald-500/40 text-xs sm:text-sm text-emerald-200 flex items-center justify-between gap-3';
+      banner.classList.remove('hidden');
+      setTimeout(hideToast, 4500);
+    }
+
+    function hideToast() {
+      document.getElementById('toastBanner').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 7. RENDERING LOGIC (OVERVIEW, FIXTURES, PLAYERS, FINES)
+    // =========================================================================
+    function renderAll() {
+      renderOverview();
+      renderFixtures();
+      renderPlayersTable();
+      renderFines();
+    }
+
+    function renderOverview() {
+      const played = appState.fixtures.filter(f => f.status === 'played');
+      const upcoming = appState.fixtures.filter(f => f.status === 'upcoming');
+
+      const wins = played.filter(f => f.result === 'Win').length;
+      const draws = played.filter(f => f.result === 'Draw').length;
+      const losses = played.filter(f => f.result === 'Loss').length;
+
+      const homeWins = played.filter(f => f.result === 'Win' && f.venue === 'Home').length;
+      const awayWins = played.filter(f => f.result === 'Win' && f.venue === 'Away').length;
+
+      const totalPins = played.reduce((sum, f) => sum + (f.score || 0), 0);
+      const totalOppPins = played.reduce((sum, f) => sum + (f.oppScore || 0), 0);
+      const pinDiff = totalPins - totalOppPins;
+      const diffFormatted = pinDiff >= 0 ? `+${pinDiff}` : `${pinDiff}`;
+
+      const winRate = played.length > 0 ? ((wins / played.length) * 100).toFixed(1) : '0.0';
+
+      // Highest team score
+      let highGame = { score: 0, opponent: '—', round: '' };
+      played.forEach(f => {
+        if ((f.score || 0) > highGame.score) {
+          highGame = f;
+        }
+      });
+
+      // Total Fines Pot
+      const totalPot = appState.players.reduce((sum, p) => sum + (p.totalFines || 0), 0);
+      const sortedByFines = [...appState.players].sort((a, b) => b.totalFines - a.totalFines);
+      const topFinePlayer = sortedByFines[0];
+
+      // Update Header Quick Stats
+      document.getElementById('headerRecord').textContent = `${wins}W – ${losses}L${draws > 0 ? ` – ${draws}D` : ''}`;
+      document.getElementById('headerPins').innerHTML = `${totalPins.toLocaleString()} <span class="${pinDiff >= 0 ? 'text-emerald-400' : 'text-rose-400'} font-semibold">(${diffFormatted})</span>`;
+      document.getElementById('headerFines').textContent = `£${totalPot.toFixed(2)}`;
+
+      // Update Next Fixture Card
+      if (upcoming.length > 0) {
+        const next = upcoming[0];
+        document.getElementById('nextOpponent').textContent = next.opponent;
+        document.getElementById('nextFixtureMeta').textContent = `Round ${next.round} • ${next.venue} Match`;
+        document.getElementById('nextVenueBadge').textContent = `${next.venue} Fixture`;
+        document.getElementById('nextVenueBadge').className = next.venue === 'Home'
+          ? 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+          : 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30';
+        document.getElementById('nextRoundBadge').textContent = `Round ${next.round}`;
+        document.getElementById('remainingCountBadge').textContent = `${upcoming.length} Fixture${upcoming.length === 1 ? '' : 's'} Remaining`;
+      } else {
+        document.getElementById('nextOpponent').textContent = 'Season Complete';
+        document.getElementById('nextFixtureMeta').textContent = 'All fixtures played';
+        document.getElementById('remainingCountBadge').textContent = '0 Fixtures Remaining';
+      }
+
+      // Last 5 Results Form Strip
+      const last5 = played.slice(-5);
+      const formContainer = document.getElementById('formStripContainer');
+      formContainer.innerHTML = last5.map(m => {
+        const isWin = m.result === 'Win';
+        const isDraw = m.result === 'Draw';
+        const badgeBg = isWin
+          ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300'
+          : isDraw
+            ? 'bg-amber-500/20 border-amber-500/50 text-amber-300'
+            : 'bg-rose-500/15 border-rose-500/40 text-rose-300';
+        const letter = isWin ? 'W' : isDraw ? 'D' : 'L';
+        return `
+          <div class="rounded-xl border ${badgeBg} p-2 text-center flex flex-col items-center justify-center" title="${m.round} vs ${m.opponent} (${m.score}-${m.oppScore})">
+            <span class="text-sm font-black">${letter}</span>
+            <span class="text-[10px] opacity-80 font-semibold mt-0.5">${m.round}</span>
+          </div>
+        `;
+      }).join('');
+
+      if (played.length > 0) {
+        const latest = played[played.length - 1];
+        document.getElementById('formSummaryText').textContent = `Latest: ${latest.score}–${latest.oppScore} ${latest.result} vs ${latest.opponent}`;
+      }
+      document.getElementById('homeAwaySplitText').textContent = `${homeWins}W Home • ${awayWins}W Away`;
+
+      // Update 4 Summary Cards
+      document.getElementById('statMatchesPlayed').textContent = played.length;
+      document.getElementById('statMatchesTotal').textContent = `/ ${appState.fixtures.length}`;
+      document.getElementById('statRecordBreakdown').textContent = `${wins} Wins • ${draws} Draws • ${losses} Losses`;
+      document.getElementById('statWinRate').textContent = `${winRate}%`;
+      document.getElementById('statPinDiff').textContent = `Pin Diff: ${diffFormatted} (${totalPins.toLocaleString()} – ${totalOppPins.toLocaleString()})`;
+      document.getElementById('statHighScore').textContent = highGame.score || '—';
+      document.getElementById('statHighScoreOpp').textContent = highGame.score ? `vs ${highGame.opponent} (${highGame.round})` : '—';
+      document.getElementById('statFinePot').textContent = `£${totalPot.toFixed(2)}`;
+      document.getElementById('statTopFinePlayer').textContent = topFinePlayer
+        ? `Leader: ${topFinePlayer.name} (£${topFinePlayer.totalFines.toFixed(2)})`
+        : '—';
+
+      // Mini Spotlights: Top 5 Averages & Top 5 Fines
+      const topAvgPlayers = [...appState.players].sort((a, b) => b.average - a.average).slice(0, 5);
+      document.getElementById('overviewTopAverages').innerHTML = topAvgPlayers.map((p, idx) => `
+        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-charcoal-900/90 border border-charcoal-700/70">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-5 h-5 rounded-md bg-emerald-500/15 text-emerald-400 text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+            <span class="text-xs sm:text-sm font-semibold text-white truncate">${escapeHTML(p.name)}</span>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="text-[11px] text-stone-400">${p.games} gms</span>
+            <span class="text-xs sm:text-sm font-extrabold text-emerald-400">${Number(p.average).toFixed(2)}</span>
+          </div>
+        </div>
+      `).join('');
+
+      const topFinePlayers = sortedByFines.slice(0, 5);
+      document.getElementById('overviewTopFines').innerHTML = topFinePlayers.map((p, idx) => `
+        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-charcoal-900/90 border border-charcoal-700/70">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-5 h-5 rounded-md bg-lime-500/15 text-lime-400 text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+            <span class="text-xs sm:text-sm font-semibold text-white truncate">${escapeHTML(p.name)}</span>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="text-[11px] text-stone-400">${p.bolters}B / ${p.offAlleys}OA</span>
+            <span class="text-xs sm:text-sm font-extrabold text-lime-400">£${Number(p.totalFines).toFixed(2)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setFixtureFilter(filter) {
+      appState.fixtureFilter = filter;
+      document.querySelectorAll('.fixture-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.className = 'fixture-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white transition cursor-pointer';
+        } else {
+          btn.className = 'fixture-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-charcoal-800 text-stone-300 hover:bg-charcoal-700 transition cursor-pointer';
+        }
+      });
+      renderFixtures();
+    }
+
+    function renderFixtures() {
+      const all = appState.fixtures;
+      const playedCount = all.filter(f => f.status === 'played').length;
+      const upcomingCount = all.filter(f => f.status === 'upcoming').length;
+      const winCount = all.filter(f => f.result === 'Win').length;
+      const lossCount = all.filter(f => f.result === 'Loss').length;
+
+      // Update Filter Button Counts dynamically
+      const countMap = {
+        all: `All (${all.length})`,
+        played: `Completed (${playedCount})`,
+        upcoming: `Upcoming (${upcomingCount})`,
+        win: `Wins (${winCount})`,
+        loss: `Losses (${lossCount})`
+      };
+      document.querySelectorAll('.fixture-filter-btn').forEach(btn => {
+        const key = btn.dataset.filter;
+        if (countMap[key]) btn.textContent = countMap[key];
+      });
+
+      const filtered = all.filter(f => {
+        if (appState.fixtureFilter === 'played') return f.status === 'played';
+        if (appState.fixtureFilter === 'upcoming') return f.status === 'upcoming';
+        if (appState.fixtureFilter === 'win') return f.result === 'Win';
+        if (appState.fixtureFilter === 'loss') return f.result === 'Loss';
+        return true;
+      });
+
+      document.getElementById('fixturesSubtitle').textContent = `Showing ${filtered.length} of ${all.length} league and cup fixtures`;
+
+      const tbody = document.getElementById('fixturesTableBody');
+      tbody.innerHTML = filtered.map(f => {
+        const isPlayed = f.status === 'played';
+        const isCup = /^cup/i.test(f.round);
+
+        const venueBadge = f.venue === 'Home'
+          ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Home</span>'
+          : '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-charcoal-700 text-stone-300 border border-charcoal-600">Away</span>';
+
+        const scoreCell = isPlayed && f.score !== null ? `<span class="font-bold text-white">${f.score}</span>` : '<span class="text-stone-500">—</span>';
+        const oppScoreCell = isPlayed && f.oppScore !== null ? `<span class="text-stone-300">${f.oppScore}</span>` : '<span class="text-stone-500">—</span>';
+
+        let diffCell = '<span class="text-stone-500">—</span>';
+        if (isPlayed && f.diff !== null) {
+          const diffColor = f.diff > 0 ? 'text-emerald-400' : f.diff < 0 ? 'text-rose-400' : 'text-stone-300';
+          const diffText = f.diff > 0 ? `+${f.diff}` : `${f.diff}`;
+          diffCell = `<span class="font-semibold ${diffColor}">${diffText}</span>`;
+        }
+
+        let resultBadge = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-charcoal-800 text-stone-400 border border-charcoal-700">Upcoming</span>';
+        if (f.result === 'Win') {
+          resultBadge = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Win</span>';
+        } else if (f.result === 'Loss') {
+          resultBadge = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-300 border border-rose-500/40">Loss</span>';
+        } else if (f.result === 'Draw') {
+          resultBadge = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">Draw</span>';
+        }
+
+        return `
+          <tr class="hover:bg-charcoal-800/60 transition">
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="font-mono text-xs font-bold ${isCup ? 'text-amber-400' : 'text-emerald-400'}">${escapeHTML(f.round)}</span>
+            </td>
+            <td class="py-3 px-4 font-semibold text-white">${escapeHTML(f.opponent)}</td>
+            <td class="py-3 px-3 text-center whitespace-nowrap">${venueBadge}</td>
+            <td class="py-3 px-3 text-right whitespace-nowrap">${scoreCell}</td>
+            <td class="py-3 px-3 text-right whitespace-nowrap">${oppScoreCell}</td>
+            <td class="py-3 px-3 text-right whitespace-nowrap">${diffCell}</td>
+            <td class="py-3 px-4 text-center whitespace-nowrap">${resultBadge}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function sortPlayers(key) {
+      if (appState.playerSortKey === key) {
+        appState.playerSortAsc = !appState.playerSortAsc;
+      } else {
+        appState.playerSortKey = key;
+        appState.playerSortAsc = false;
+      }
+
+      // Update column header indicators
+      const keys = ['games', 'average', 'high', 'low', 'totalPins', 'bolters', 'offAlleys', 'sunshines'];
+      keys.forEach(k => {
+        const el = document.getElementById(`sort-${k}`);
+        if (!el) return;
+        if (k === appState.playerSortKey) {
+          el.innerHTML = appState.playerSortAsc ? '&uarr;' : '&darr;';
+          el.parentElement.classList.add('text-emerald-400');
+        } else {
+          el.innerHTML = '';
+          el.parentElement.classList.remove('text-emerald-400');
+        }
+      });
+
+      renderPlayersTable();
+    }
+
+    function renderPlayersTable() {
+      const query = (document.getElementById('playerSearchInput')?.value || '').toLowerCase().trim();
+      const filtered = appState.players.filter(p => p.name.toLowerCase().includes(query));
+
+      const key = appState.playerSortKey;
+      const dir = appState.playerSortAsc ? 1 : -1;
+
+      filtered.sort((a, b) => {
+        const valA = Number(a[key]) || 0;
+        const valB = Number(b[key]) || 0;
+        return (valA - valB) * dir;
+      });
+
+      const tbody = document.getElementById('playersTableBody');
+      tbody.innerHTML = filtered.map((p, index) => `
+        <tr class="hover:bg-charcoal-800/60 transition">
+          <td class="py-3 px-4 whitespace-nowrap">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xs font-mono text-stone-500 w-4">${index + 1}</span>
+              <span class="font-semibold text-white">${escapeHTML(p.name)}</span>
+            </div>
+          </td>
+          <td class="py-3 px-3 text-right text-stone-300">${p.games}</td>
+          <td class="py-3 px-3 text-right font-extrabold text-emerald-400">${Number(p.average).toFixed(2)}</td>
+          <td class="py-3 px-3 text-right text-stone-200 font-medium">${p.high}</td>
+          <td class="py-3 px-3 text-right text-stone-400">${p.low}</td>
+          <td class="py-3 px-3 text-right font-semibold text-white">${p.totalPins}</td>
+          <td class="py-3 px-3 text-right text-stone-300">${p.bolters}</td>
+          <td class="py-3 px-3 text-right text-stone-300">${p.offAlleys}</td>
+          <td class="py-3 px-4 text-right text-stone-300">${p.sunshines}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderFines() {
+      const sorted = [...appState.players].sort((a, b) => b.totalFines - a.totalFines);
+      const maxFine = sorted.length > 0 ? Math.max(...sorted.map(p => p.totalFines), 1) : 1;
+
+      const block1Sum = sorted.reduce((s, p) => s + (p.fines1_10 || 0), 0);
+      const block2Sum = sorted.reduce((s, p) => s + (p.fines11_20 || 0), 0);
+      const block3Sum = sorted.reduce((s, p) => s + (p.fines21_end || 0), 0);
+      const totalPot = sorted.reduce((s, p) => s + (p.totalFines || 0), 0);
+
+      document.getElementById('finesTabTotalPot').textContent = `£${totalPot.toFixed(2)}`;
+      document.getElementById('finesBlock1Total').textContent = `£${block1Sum.toFixed(2)}`;
+      document.getElementById('finesBlock2Total').textContent = `£${block2Sum.toFixed(2)}`;
+      document.getElementById('finesBlock3Total').textContent = `£${block3Sum.toFixed(2)}`;
+
+      const container = document.getElementById('finesLeaderboardContainer');
+      container.innerHTML = sorted.map((p, idx) => {
+        const w1 = ((p.fines1_10 || 0) / maxFine) * 100;
+        const w2 = ((p.fines11_20 || 0) / maxFine) * 100;
+        const w3 = ((p.fines21_end || 0) / maxFine) * 100;
+
+        return `
+          <div class="p-3 rounded-xl bg-charcoal-900/80 border border-charcoal-700/70 space-y-2">
+            <div class="flex items-center justify-between text-xs sm:text-sm">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs text-stone-500 w-5">${idx + 1}.</span>
+                <span class="font-bold text-white">${escapeHTML(p.name)}</span>
+                <span class="text-[11px] text-stone-400">(${p.games} gms)</span>
+              </div>
+              <span class="font-extrabold text-lime-400">£${Number(p.totalFines).toFixed(2)}</span>
+            </div>
+
+            <!-- Stacked Green Progress Bar -->
+            <div class="w-full h-2.5 rounded-full bg-charcoal-800 overflow-hidden flex">
+              <div style="width: ${w1}%" class="bg-emerald-500 h-full" title="Games 1–10: £${p.fines1_10.toFixed(2)}"></div>
+              <div style="width: ${w2}%" class="bg-lime-400 h-full" title="Games 11–20: £${p.fines11_20.toFixed(2)}"></div>
+              <div style="width: ${w3}%" class="bg-teal-400 h-full" title="Games 21–End: £${p.fines21_end.toFixed(2)}"></div>
+            </div>
+
+            <div class="flex items-center justify-between text-[11px] text-stone-400">
+              <span>1–10: £${p.fines1_10.toFixed(2)} &bull; 11–20: £${p.fines11_20.toFixed(2)} &bull; 21+: £${p.fines21_end.toFixed(2)}</span>
+              <span>${p.bolters}B &bull; ${p.offAlleys}OA &bull; ${p.sunshines}S</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 8. TAB NAVIGATION & FINE CALCULATOR INTERACTIONS
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'tab-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-emerald-600 text-white shadow-sm shadow-emerald-950 cursor-pointer';
+        } else {
+          btn.className = 'tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-charcoal-800/80 text-stone-300 hover:bg-charcoal-700 hover:text-white cursor-pointer';
+        }
+      });
+    }
+
+    function adjustCalc(field, delta) {
+      appState.calc[field] = Math.max(0, appState.calc[field] + delta);
+      updateCalcUI();
+    }
+
+    function resetCalc() {
+      appState.calc = { bolters: 0, offAlleys: 0, sunshines: 0 };
+      updateCalcUI();
+    }
+
+    function updateCalcUI() {
+      const { bolters, offAlleys, sunshines } = appState.calc;
+      document.getElementById('calcBoltersVal').textContent = bolters;
+      document.getElementById('calcOffAlleysVal').textContent = offAlleys;
+      document.getElementById('calcSunshinesVal').textContent = sunshines;
+
+      const total = (bolters * 0.20) + (offAlleys * 1.00) + (sunshines * 1.00);
+      document.getElementById('calcTotalDisplay').textContent = `£${total.toFixed(2)}`;
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================================================
+    // 9. INITIALIZE ON PAGE LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      syncLiveSheets(false);
+    });
+  </script>
+</body>
+</html>
